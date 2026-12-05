@@ -1,0 +1,1 @@
+"""Hospital resource management application."""
