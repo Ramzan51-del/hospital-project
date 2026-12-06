@@ -1,0 +1,8 @@
+{
+  "source": "local educational sample catalog",
+  "as_of": "2026-12-04",
+  "visit_duration_minutes": {
+    "routine": 30,
+    "emergency": 30
+  }
+}
