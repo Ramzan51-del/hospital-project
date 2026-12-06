@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Appointments · CareNest{% endblock %}
+{% block content %}
+<div class="page-intro"><p class="eyebrow">Make room for a visit</p><h1 class="page-heading">Plan an appointment <span aria-hidden="true">🗓️</span></h1><p>Pick a patient, a care-team member, and a time that works.</p></div>
+<section class="panel form-panel"><form method="post">
+  <div class="form-grid">
+    <label>Patient <select name="patient_id" required>{% for p in hospital.patients.values() %}<option value="{{ p.id }}">{{ p.name }} · {{ p.id }}</option>{% else %}<option value="">Register a patient first</option>{% endfor %}</select></label>
+    <label>Doctor <select name="doctor_id" required>{% for d in hospital.doctors.values() %}<option value="{{ d.id }}">{{ d.name }} · {{ d.specialty }}</option>{% else %}<option value="">Register a doctor first</option>{% endfor %}</select></label>
+    <label>Room <select name="room_id"><option value="">Let us choose an available room</option>{% for r in hospital.rooms.values() %}<option value="{{ r.id }}">{{ r.room_type }} · {{ r.id }}</option>{% endfor %}</select><span class="field-help">Leave automatic choice selected to use the first room available.</span></label>
+    <label>Visit type <select name="kind"><option value="routine">Routine</option><option value="emergency">Emergency</option></select></label>
+    <label>Starts at <input type="datetime-local" name="start" required></label>
+    <label>Ends at <input type="datetime-local" name="end"><span class="field-help">Leave blank to use the reference duration.</span></label>
+  </div>
+  <div class="info-note">🌿 Reference visit lengths: {{ catalog.visit_duration_minutes }} minutes · {{ catalog.source }} · {{ catalog.as_of }}. Routine visits need one hour of notice.</div>
+  <div class="form-actions"><button type="submit">Find a time & schedule</button><a class="button-secondary" href="{{ url_for('report') }}">View visit report</a></div>
+</form></section>
+{% endblock %}

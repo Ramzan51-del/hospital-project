@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit resource' if existing else 'Add resource' }} · CareNest{% endblock %}
+{% block content %}
+<div class="page-intro"><p class="eyebrow">The people and places behind great care</p><h1 class="page-heading">{{ 'A little update' if existing else 'Welcome someone new' }} <span aria-hidden="true">✨</span></h1><p>Add a patient, a teammate, or a room. You can come back and edit the details anytime.</p></div>
+<section class="panel form-panel"><form method="post">
+  <div class="form-grid">
+    <label>What are you adding? <select name="kind" id="kind" onchange="fields()"><option value="patient" {{ 'selected' if selected_kind=='patient' }}>Patient</option><option value="doctor" {{ 'selected' if selected_kind=='doctor' }}>Doctor</option><option value="room" {{ 'selected' if selected_kind=='room' }}>Room</option></select></label>
+    {% if existing %}<input type="hidden" name="action" value="update">{% endif %}
+    <label>Record ID <input name="id" value="{{ existing.id if existing else '' }}" required {{ 'readonly' if existing }}><span class="field-help">A short unique ID for this record.</span></label>
+    <label id="name_label">Name <input id="name_input" name="name" value="{{ existing.name if existing and selected_kind!='room' else '' }}" required></label>
+    <label id="contact">Contact information <input name="contact" value="{{ existing.contact_information if existing and selected_kind=='patient' else '' }}" placeholder="Optional"></label>
+    <label id="specialty" hidden>Specialty <input name="specialty" value="{{ existing.specialty if existing and selected_kind=='doctor' else '' }}" placeholder="e.g. Cardiology"></label>
+    <label id="room_type" hidden>Room type <input name="room_type" value="{{ existing.room_type if existing and selected_kind=='room' else '' }}" placeholder="e.g. Examination"></label>
+    <label class="availability" hidden>Availability windows <textarea name="availability_windows" rows="4" placeholder="2030-01-02T09:00 | 2030-01-02T12:00&#10;2030-01-02T13:00 | 2030-01-02T17:00">{{ availability_windows }}</textarea><span class="field-help">One start | end pair per line. Use local date and time.</span></label>
+  </div>
+  <p class="info-note">💡 Add both availability times for doctors and rooms so the scheduler knows when they can be booked.</p>
+  <div class="form-actions"><button type="submit">{{ 'Save changes' if existing else 'Add to the hospital' }}</button><a class="button-secondary" href="{{ url_for('index') }}">Back to overview</a></div>
+</form></section>
+<script>function fields(){let k=document.querySelector('#kind').value;document.querySelector('#contact').hidden=k!=='patient';document.querySelector('#specialty').hidden=k!=='doctor';document.querySelector('#room_type').hidden=k!=='room';document.querySelector('#name_label').hidden=k==='room';document.querySelector('#name_input').required=k!=='room';document.querySelectorAll('.availability').forEach(x=>x.hidden=k==='patient')}fields()</script>
+{% endblock %}
