@@ -1,0 +1,66 @@
+@startuml
+interface Identifiable {
+  +id: str
+}
+interface Schedulable {
+  +is_available(start, end): bool
+}
+class Patient {
+  -patient_id: str
+  -name: str
+  -contact_information: str
+}
+class Doctor {
+  -doctor_id: str
+  -name: str
+  -specialty: str
+  -availability: tuple
+}
+class Room {
+  -room_id: str
+  -room_type: str
+  -availability: tuple
+}
+abstract class Appointment {
+  +appointment_id: str
+  +start: datetime
+  +end: datetime
+  +status: str
+  +duration: Duration
+  {abstract} +validate_booking(now)
+}
+class RoutineAppointment {
+  +minimum_notice: timedelta
+  +validate_booking(now)
+}
+class EmergencyAppointment {
+  +validate_booking(now)
+}
+class Duration {
+  +minutes: int
+  +__add__(other): Duration
+  +__sub__(other): Duration
+}
+class Hospital
+class Scheduler
+class SearchService
+class AnalyticsService
+class OperationLog
+class JsonStore
+Appointment <|-- RoutineAppointment
+Appointment <|-- EmergencyAppointment
+Patient ..|> Identifiable
+Doctor ..|> Identifiable
+Doctor ..|> Schedulable
+Room ..|> Identifiable
+Room ..|> Schedulable
+Appointment ..|> Identifiable
+Appointment *-- Patient
+Appointment *-- Doctor
+Appointment *-- Room
+Hospital o-- Scheduler : injected
+Hospital o-- SearchService : injected
+Hospital o-- AnalyticsService : injected
+Hospital o-- OperationLog : injected
+Hospital o-- JsonStore : injected
+@enduml
